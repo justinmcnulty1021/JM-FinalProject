@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://cocl8osxlxxts"]
+
+[ext_resource type="Script" uid="uid://sscx1tp6dp4j" path="res://Battery/battery_scene.gd" id="1_ow1b0"]
+[ext_resource type="Texture2D" uid="uid://cn7jw4eavyldi" path="res://Battery/—Pngtree—a alkaline batteries - isolated_15564097.png" id="2_ow1b0"]
+[ext_resource type="AudioStream" uid="uid://c1o4x4mswuqte" path="res://Battery/spinopel-insert-charging-cable-into-smartphone-393115.mp3" id="3_xcor6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6wyhq"]
+radius = 84.38602
+
+[node name="Battery" type="Area2D"]
+script = ExtResource("1_ow1b0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.072450005, 0.061550003)
+texture = ExtResource("2_ow1b0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_6wyhq")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_xcor6")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

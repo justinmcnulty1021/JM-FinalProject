@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3 uid="uid://boxvybwx3lnpk"]
+
+[ext_resource type="Script" uid="uid://coghp6pxynn3e" path="res://Player/player.gd" id="1_fdufl"]
+[ext_resource type="Texture2D" uid="uid://dm8h6q5dh64qj" path="res://Player/flashlight-icon.png" id="2_4d8xo"]
+[ext_resource type="Texture2D" uid="uid://0jilq26jfja4" path="res://Player/white-circle-frame-with-shadow-free-png.webp" id="3_aa5lu"]
+[ext_resource type="AudioStream" uid="uid://1hkg8trclty7" path="res://Player/universfield-low-power-warning-487889.mp3" id="4_ci64e"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aa5lu"]
+radius = 32.513332
+height = 219.10837
+
+[node name="Player" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_fdufl")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.18910937, 0.1786875)
+texture = ExtResource("2_4d8xo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, -2)
+rotation = 0.7766715
+shape = SubResource("CapsuleShape2D_aa5lu")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+scale = Vector2(0.7814286, 0.7757143)
+texture = ExtResource("3_aa5lu")
+texture_scale = 2.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Healthbar" type="ProgressBar" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_right = 400.0
+offset_bottom = 60.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+
+[node name="Health" type="Timer" parent="."]
+autostart = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_ci64e")
